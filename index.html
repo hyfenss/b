@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Test</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+    --primary:#4f46e5;
+    --primary-dark:#4338ca;
+
+    --success:#16a34a;
+    --success-bg:#dcfce7;
+
+    --danger:#dc2626;
+    --danger-bg:#fee2e2;
+
+    --white:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+
+    --border:#e2e8f0;
+
+    --shadow:
+        0 10px 25px rgba(0,0,0,.08);
+
+    --radius:18px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    padding:20px;
+
+    background:
+        radial-gradient(circle at top left,#c7d2fe 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#ddd6fe 0%,transparent 35%),
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8fafc
+        );
+
+    color:var(--text);
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+.quiz-card{
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.6);
+
+    border-radius:28px;
+    padding:35px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.08);
+}
+
+h1{
+    text-align:center;
+    font-size:clamp(2rem,4vw,3rem);
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+.name-section{
+    text-align:center;
+}
+
+.name-section h2{
+    margin-bottom:15px;
+}
+
+input[type="text"]{
+    width:100%;
+    max-width:420px;
+
+    padding:15px 18px;
+
+    border:2px solid var(--border);
+    border-radius:14px;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+input[type="text"]:focus{
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 5px
+        rgba(79,70,229,.15);
+}
+
+button{
+    border:none;
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:14px;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:.3s;
+
+    margin-top:15px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(79,70,229,.3);
+}
+
+#welcomeText{
+    margin-bottom:25px;
+    color:var(--primary);
+}
+
+.question-box{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    margin-bottom:20px;
+
+    transition:.3s;
+}
+
+.question-box:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.06);
+}
+
+.question{
+    font-size:1.05rem;
+    font-weight:600;
+    margin-bottom:16px;
+    line-height:1.6;
+}
+
+.option{
+    margin-bottom:12px;
+}
+
+.option label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px;
+
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.option label:hover{
+    border-color:var(--primary);
+
+    background:#f8faff;
+}
+
+.option input[type="radio"]{
+    accent-color:var(--primary);
+    transform:scale(1.2);
+}
+
+.option input[type="radio"]:checked + strong{
+    color:var(--primary);
+}
+
+.correct{
+    background:var(--success-bg) !important;
+    border:2px solid var(--success) !important;
+}
+
+.wrong{
+    background:var(--danger-bg) !important;
+    border:2px solid var(--danger) !important;
+}
+
+.submit-wrapper{
+    text-align:center;
+    margin-top:30px;
+}
+
+#submitBtn{
+    min-width:220px;
+}
+
+.result{
+    margin-top:30px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #dbeafe
+        );
+
+    border:1px solid #c7d2fe;
+}
+
+.result h2{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.score{
+    font-size:3rem;
+    font-weight:700;
+    color:var(--success);
+}
+
+.result p{
+    margin-top:10px;
+    color:var(--muted);
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:12px;
+    }
+
+    .quiz-card{
+        padding:20px;
+        border-radius:20px;
+    }
+
+    .question-box{
+        padding:18px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    #submitBtn{
+        width:100%;
+    }
+
+    .score{
+        font-size:2.2rem;
+    }
+}
+
+
+
+cde{ color:rgb(170,80,80);  }
+
+
+table {
+      width: 70%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    caption {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+
+.question-2{ color:rgb(120, 120, 120);  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="quiz-card">
+
+        <h1>SQL Test</h1>
+        <p class="subtitle">SQL Test</p>
+
+        <!-- Name Section -->
+        <div id="nameSection" class="name-section">
+
+            <h2>Enter Your Name</h2>
+
+            <input
+                type="text"
+                id="userName"
+                placeholder="Enter your name">
+
+            <br>
+
+            <button onclick="startQuiz()">
+                Start Quiz
+            </button>
+
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" style="display:none;">
+
+            <h2 id="welcomeText"></h2>
+
+            <form id="quizForm"></form>
+
+            <div class="submit-wrapper">
+                <button
+                    type="button"
+                    id="submitBtn"
+                    onclick="submitQuiz()">
+                    Submit Test
+                </button>
+            </div>
+
+            <div id="result"></div>
+
+            <br/><br/>
+
+            <table>
+                <caption>Table : TrainSchedule</caption>
+                <tr>
+                  <th>train_id</th>
+                  <th>train_name</th>
+                  <th>source</th>
+                  <th>destination</th>
+                  <th>departure_time</th>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Shatabdi Express</td>
+                  <td>Delhi</td>
+                  <td>Bhopal</td>
+                  <td>06:00</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Rajdhani Express</td>
+                  <td>Mumbai</td>
+                  <td>Delhi</td>
+                  <td>16:00</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Duronto Express</td>
+                  <td>Kolkata</td>
+                  <td>Delhi</td>
+                  <td>08:00</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Intercity Express</td>
+                  <td>Pune</td>
+                  <td>Mumbai</td>
+                  <td>07:30</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Garib Rath</td>
+                  <td>Chennai</td>
+                  <td>Bangalore</td>
+                  <td>09:00</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>Superfast Express</td>
+                  <td>Delhi</td>
+                  <td>Lucknow</td>
+                  <td>05:45</td>
+                </tr>
+            </table>
+
+            <br/><br/>
+            <div class="question-box">
+                
+                
+                    <div class="question question-2">21. Write a query to list all trains starting from Delhi</div>
+                    <div class="question">22. Write a query to find train_name and departure_time of trains going to Mumbai.</div>
+                    <div class="question question-2">23. Write a query to update the departure_time of 'Garib Rath' to 10:00.</div>
+                    <div class="question">24. Write a query to delete the record of 'Duronto Express'.</div>
+                    <div class="question question-2">25. Write a query to list all trains ordered by departure_time in ascending order.</div>
+                    <div class="question">26. Write a query to count how many trains start from Delhi.</div>
+                    <div class="question question-2">27. Write a query to display distinct destinations from the train table.</div>
+                    <div class="question">28. Write a query to find trains departing after 08:00.</div>
+                    <div class="question question-2">29. Write a query to rename 'Superfast Express' to 'Delhi Superfast'.</div>
+                    <div class="question">30. Write a query to select trains where source is not Delhi.</div>
+               
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+  {
+    question: "Which SQL statement is used to retrieve data from a table?",
+    options: ["GET", "SELECT", "FETCH", "RETRIEVE"],
+    answer: "SELECT"
+  },
+  {
+    question: "Which clause is used to filter records in SQL?",
+    options: ["ORDER BY", "GROUP BY", "WHERE", "HAVING"],
+    answer: "WHERE"
+  },
+  {
+    question: "Which SQL keyword is used to sort the result set?",
+    options: ["SORT BY", "ORDER BY", "ARRANGE BY", "GROUP BY"],
+    answer: "ORDER BY"
+  },
+  {
+    question: "Which function returns the number of rows in SQL?",
+    options: ["TOTAL()", "SUM()", "COUNT()", "ROWS()"],
+    answer: "COUNT()"
+  },
+  {
+    question: "Which command is used to remove all records from a table but keep the table structure?",
+    options: ["DELETE", "DROP", "TRUNCATE", "REMOVE"],
+    answer: "TRUNCATE"
+  },
+  {
+    question: "Which SQL statement is used to add a new record into a table?",
+    options: ["INSERT INTO", "ADD RECORD", "CREATE ROW", "UPDATE"],
+    answer: "INSERT INTO"
+  },
+  {
+    question: "Which statement is used to modify existing records in a table?",
+    options: ["ALTER", "CHANGE", "MODIFY", "UPDATE"],
+    answer: "UPDATE"
+  },
+  {
+    question: "Which command removes a table and its structure from the database?",
+    options: ["DELETE", "TRUNCATE", "DROP", "REMOVE"],
+    answer: "DROP"
+  },
+  {
+    question: "Which constraint ensures that a column cannot have NULL values?",
+    options: ["UNIQUE", "NOT NULL", "PRIMARY KEY", "CHECK"],
+    answer: "NOT NULL"
+  },
+  {
+    question: "Which constraint uniquely identifies each record in a table?",
+    options: ["FOREIGN KEY", "UNIQUE", "PRIMARY KEY", "INDEX"],
+    answer: "PRIMARY KEY"
+  },
+  {
+    question: "Which key is used to establish a relationship between two tables?",
+    options: ["PRIMARY KEY", "FOREIGN KEY", "UNIQUE KEY", "INDEX KEY"],
+    answer: "FOREIGN KEY"
+  },
+  {
+    question: "Which JOIN returns only matching records from both tables?",
+    options: ["LEFT JOIN", "RIGHT JOIN", "FULL JOIN", "INNER JOIN"],
+    answer: "INNER JOIN"
+  },
+  {
+    question: "Which JOIN returns all records from the left table and matching records from the right table?",
+    options: ["LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN"],
+    answer: "LEFT JOIN"
+  },
+  {
+    question: "Which SQL clause is used to group rows that have the same values?",
+    options: ["ORDER BY", "GROUP BY", "HAVING", "WHERE"],
+    answer: "GROUP BY"
+  },
+  {
+    question: "Which clause is used to filter grouped records?",
+    options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"],
+    answer: "HAVING"
+  },
+  {
+    question: "Which SQL operator is used to search for a pattern?",
+    options: ["MATCH", "LIKE", "SEARCH", "FIND"],
+    answer: "LIKE"
+  },
+  {
+    question: "Which keyword is used to eliminate duplicate rows from the result set?",
+    options: ["UNIQUE", "DISTINCT", "FILTER", "REMOVE"],
+    answer: "DISTINCT"
+  },
+
+  {
+    "question": "Which query correctly updates the salary of employee with id = 5 to 60000?",
+    "options": [
+      "UPDATE employees SET salary = 60000 WHERE id = 5;",
+      "MODIFY employees salary = 60000 WHERE id = 5;",
+      "CHANGE employees SET salary = 60000 WHERE id = 5;",
+      "ALTER employees salary = 60000 WHERE id = 5;"
+    ],
+    "answer": "UPDATE employees SET salary = 60000 WHERE id = 5;"
+  },
+  {
+    "question": "Which query correctly deletes all rows from the 'orders' table where status = 'Cancelled'?",
+    "options": [
+      "REMOVE FROM orders WHERE status = 'Cancelled';",
+      "DELETE FROM orders WHERE status = 'Cancelled';",
+      "DROP FROM orders WHERE status = 'Cancelled';",
+      "TRUNCATE orders WHERE status = 'Cancelled';"
+    ],
+    "answer": "DELETE FROM orders WHERE status = 'Cancelled';"
+  },
+  {
+    "question": "Which query correctly returns the average salary from the 'employees' table?",
+    "options": [
+      "SELECT salary FROM employees;",
+      "SELECT AVG(salary) FROM employees;",
+      "SELECT MEAN(salary) FROM employees;",
+      "SELECT AVERAGE(salary) FROM employees;"
+    ],
+    "answer": "SELECT AVG(salary) FROM employees;"
+  },
+
+];
+
+
+
+let userName = "";
+
+/* =========================
+   START QUIZ
+========================= */
+
+function startQuiz(){
+
+    userName =
+    document.getElementById("userName")
+    .value
+    .trim();
+
+    if(userName === ""){
+        alert("Please enter your name.");
+        return;
+    }
+
+    document.getElementById("nameSection").style.display="none";
+    document.getElementById("quizSection").style.display="block";
+
+    document.getElementById("welcomeText").innerHTML =
+    `Welcome, ${userName}`;
+
+    loadQuestions();
+}
+
+
+function loadQuestions(){
+
+    const form =
+    document.getElementById("quizForm");
+
+    let html = "";
+
+    questions.forEach((q,index)=>{
+
+        html += `
+        <div class="question-box" id="qbox-${index}">
+            <div class="question">
+                ${index+1}. ${q.question}
+            </div>
+        `;
+
+        q.options.forEach((option,optIndex)=>{
+
+            const letter =
+            ["A","B","C","D"][optIndex];
+
+            html += `
+            <div class="option">
+                <label>
+                    <input
+                        type="radio"
+                        name="question${index}"
+                        value="${option}">
+                    <strong>${letter}.</strong>
+                    ${option}
+                </label>
+            </div>
+            `;
+        });
+
+        html += `</div>`;
+    });
+
+    form.innerHTML = html;
+}
+
+/* =========================
+   SUBMIT QUIZ
+========================= */
+
+function submitQuiz(){
+
+    let score = 0;
+
+    questions.forEach((q,index)=>{
+
+        const selected =
+        document.querySelector(
+        `input[name="question${index}"]:checked`
+        );
+
+        const selectedValue =
+        selected ? selected.value : null;
+
+        const questionBox =
+        document.getElementById(`qbox-${index}`);
+
+        if(selectedValue === q.answer){
+
+            score++;
+            questionBox.classList.add("correct");
+
+        }else{
+
+            questionBox.classList.add("wrong");
+        }
+    });
+
+    document
+    .querySelectorAll("input[type='radio']")
+    .forEach(radio=>{
+        radio.disabled = true;
+    });
+
+    document.getElementById("submitBtn").disabled = true;
+
+    document.getElementById("result").innerHTML = `
+        <div class="result">
+            <h2>Quiz Completed 🎉</h2>
+
+            <div class="score">
+                ${score} / ${questions.length}
+            </div>
+
+            <p>
+                ${userName}, you answered
+                ${score} questions correctly.
+            </p>
+        </div>
+    `;
+}
+
+</script>
+</body>
+</html>
